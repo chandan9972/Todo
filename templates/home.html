@@ -24,69 +24,66 @@
 <body>
 
     <div class="container">
-        <h3 class="pt-5 text-center">Simple Home Page</h3>
+        <h3 class="pt-5 text-center">TODO APP</h3>
 
         <div class="row mt-4">
             <!-- Left section -->
             <div class="col-md-7">
                 <h4>My Day</h4>
-                <p class="text-muted">24 November 2025</p>
+                <p class="text-muted">{% now "jS F Y" %}</p>
 
                 <div class="task-box">
+                    {% for task in tasks %}
                     <div class="card m-1">
                         <div class="card-body">
-                            Sample Task 1
+                            {{ task.task }}
                             <span class="float-end">
-                                <button class="btn btn-success"><i class="fa fa-check"></i></button>
-                                <button class="btn btn-primary"><i class="fa fa-pencil"></i></button>
-                                <button class="btn btn-danger"><i class="fa fa-trash"></i></button>
+                                <a class="btn btn-success" href="{% url 'mark_as_done' task.pk %}"><i class="fa fa-check"></i></a>
+                                <a class="btn btn-primary" href="{% url 'edit_task' task.id %}"><i class="fa fa-pencil"></i></a>
+                                <a class="btn btn-danger" href="{% url 'delete_task' task.id%}"><i class="fa fa-trash"></i></a>
                             </span>
                         </div>
                     </div>
+                    {% endfor %}
 
                     <div class="card m-1">
                         <div class="card-body">
-                            Sample Task 2
-                            <span class="float-end">
-                                <button class="btn btn-success"><i class="fa fa-check"></i></button>
+                            {{task.task}}
+                            <span class="float-end" >
+                                <button  class="btn btn-success"><i class="fa fa-check"></i></button>
                                 <button class="btn btn-primary"><i class="fa fa-pencil"></i></button>
                                 <button class="btn btn-danger"><i class="fa fa-trash"></i></button>
                             </span>
                         </div>
                     </div>
                 </div>
+                
             </div>
 
             <!-- Right section -->
-            <div class="col-md-5">
+            <div class="col-md-5 col-lg-5">
                 <h5>Completed Tasks</h5>
-
+                {% for task in completed_tasks %}
+ 
                 <div class="card m-1">
                     <div class="card-body">
-                        Completed Task 1
-                        <span class="float-end">
-                            <button class="btn btn-danger"><i class="fa fa-times"></i></button>
+                        {{ task.task }}
+                        <span style="position: relative; float: right;">
+                            <a href="{% url 'mark_as_undone' task.pk %}" class="btn btn-danger"><i class="fa fa-times"></i></a>
                         </span>
                     </div>
                 </div>
-
-                <div class="card m-1">
-                    <div class="card-body">
-                        Completed Task 2
-                        <span class="float-end">
-                            <button class="btn btn-danger"><i class="fa fa-times"></i></button>
-                        </span>
-                    </div>
-                </div>
+                {%endfor%}    
             </div>
         </div>
 
         <!-- Add Task Form -->
         <div class="row mt-4">
             <div class="col-md-6 p-0">
-                <form>
+                <form action="{% url 'addTask' %}" method="POST">
+                    {% csrf_token  %}
                     <div class="form-group d-flex">
-                        <input type="text" class="form-control" placeholder="Add a task">
+                        <input type="text"  name="task" class="form-control" placeholder="Add a task">
                         <button type="submit" class="btn btn-primary ms-2" style="width: 140px;">
                             <i class="fa fa-plus"></i> Add
                         </button>
